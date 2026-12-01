@@ -1,0 +1,21 @@
+{
+  "id": "com.allie.market.pomodoro-pro",
+  "name": "Pomodoro Pro",
+  "tagline": "25/5 focus cycle status & session counter in your notch",
+  "version": "1.0.0",
+  "author": "Allie Team",
+  "category": "Productivity",
+  "icon": "flame.fill",
+  "dockTab": {
+    "title": "Pomodoro",
+    "systemImage": "flame.fill",
+    "defaultPinned": true
+  },
+  "satelliteBubble": {
+    "systemImage": "flame.fill",
+    "tintHex": "#F97316",
+    "hasRing": true
+  },
+  "refreshIntervalSeconds": 15,
+  "scriptPath": "run.sh"
+}

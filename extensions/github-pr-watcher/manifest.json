@@ -1,0 +1,16 @@
+{
+  "id": "com.allie.market.github-pr-watcher",
+  "name": "GitHub PR Watcher",
+  "tagline": "Track open pull requests and CI checks right from the Pill Dock",
+  "version": "1.0.0",
+  "author": "Allie Team",
+  "category": "Developer",
+  "icon": "arrow.triangle.pull",
+  "dockTab": {
+    "title": "PRs",
+    "systemImage": "arrow.triangle.pull",
+    "defaultPinned": true
+  },
+  "refreshIntervalSeconds": 60,
+  "scriptPath": "run.sh"
+}

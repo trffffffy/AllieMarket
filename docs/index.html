@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allie Extension Market &amp; AllieKit</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card: #141824;
+      --border: rgba(255,255,255,0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #182034 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { text-align: center; margin-bottom: 44px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); color: var(--accent);
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: 40px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    p.lead { color: var(--muted); font-size: 17px; max-width: 620px; margin: 0 auto; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card h3 { margin: 0; font-size: 18px; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .desc { font-size: 14px; color: #d1d5db; line-height: 1.45; margin: 0; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: var(--accent); color: #111; font-weight: 600; font-size: 13px;
+      padding: 10px 14px; border-radius: 10px;
+    }
+    .sdk {
+      margin-top: 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    pre {
+      background: #090b10; padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 12.5px; color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill">AllieKit &amp; Community Registry</div>
+      <h1>Allie Extension Market</h1>
+      <p class="lead">
+        Discover, install, and pin community extensions straight into Allie's Dynamic Island, Satellite Bubbles, and Pill Dock.
+      </p>
+    </header>
+
+    <div id="extensions" class="grid"></div>
+
+    <section class="sdk">
+      <h2>Build Your Own Extension with AllieKit</h2>
+      <p class="desc">
+        Create a <code>manifest.json</code> + script returning <code>AllieExtensionPayload</code> JSON, or import the <code>AllieKit</code> Swift Package to publish Live Activities via <code>allie://activity</code>.
+      </p>
+      <pre>{
+  "id": "com.example.my-widget",
+  "name": "My Widget",
+  "tagline": "Custom status in Allie",
+  "version": "1.0.0",
+  "author": "You",
+  "category": "Utilities",
+  "icon": "sparkles",
+  "dockTab": { "title": "Widget", "systemImage": "sparkles", "defaultPinned": true },
+  "refreshIntervalSeconds": 10,
+  "scriptPath": "run.sh"
+}</pre>
+    </section>
+  </div>
+
+  <script>
+    async function loadRegistry() {
+      const container = document.getElementById('extensions');
+      try {
+        const res = await fetch('../registry.json');
+        const data = await res.json();
+        container.innerHTML = data.extensions.map(ext => `
+          <div class="card">
+            <div>
+              <h3>${ext.name}</h3>
+              <div class="meta">v${ext.version} · ${ext.author} · ${ext.category}</div>
+            </div>
+            <p class="desc">${ext.tagline}</p>
+            <a class="btn" href="allie://install?id=${encodeURIComponent(ext.id)}&url=${encodeURIComponent(ext.downloadURL)}">Install in Allie</a>
+          </div>
+        `).join('');
+      } catch (e) {
+        container.innerHTML = '<p class="desc">Unable to load registry.json.</p>';
+      }
+    }
+    loadRegistry();
+  </script>
+</body>
+</html>

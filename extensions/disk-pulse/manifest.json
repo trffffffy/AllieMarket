@@ -1,0 +1,16 @@
+{
+  "id": "com.allie.market.disk-pulse",
+  "name": "Disk & Uptime Pulse",
+  "tagline": "Free disk space, uptime, and thermal state at a glance",
+  "version": "1.0.0",
+  "author": "Allie Team",
+  "category": "Utilities",
+  "icon": "internaldrive.fill",
+  "dockTab": {
+    "title": "Disk",
+    "systemImage": "internaldrive.fill",
+    "defaultPinned": true
+  },
+  "refreshIntervalSeconds": 30,
+  "scriptPath": "run.sh"
+}
